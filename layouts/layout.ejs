@@ -1,5 +1,26 @@
+<%
+  var pageLang = (typeof lang !== 'undefined' && lang) ? lang : 'en';
+  var isDefense = (typeof pageKind !== 'undefined' && pageKind === 'defense');
+  var hasAlternate = (typeof alternateUrl !== 'undefined' && alternateUrl);
+  var alternateLabelText = (typeof alternateLabel !== 'undefined' && alternateLabel) ? alternateLabel : '';
+  var chrome = pageLang === 'ko' ? {
+    learn: 'Makefile 배우기',
+    subtitle: '가장 맛있는 예제와 함께',
+    start: '튜토리얼 시작',
+    cookbook: 'Makefile 쿡북',
+    defense: '42 디펜스 스토리',
+    sidebar: 'Makefile 튜토리얼'
+  } : {
+    learn: 'Learn Makefiles',
+    subtitle: 'With the tastiest examples',
+    start: 'Start the Tutorial',
+    cookbook: 'Makefile Cookbook',
+    defense: '42 Defense Story',
+    sidebar: 'Makefile Tutorial'
+  };
+%>
 <!doctype html>
-<html lang="en">
+<html lang="<%= pageLang %>">
 
 <head>
     <meta charset="utf-8">
@@ -7,6 +28,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="./main.css">
     <link rel="stylesheet" type="text/css" href="./code.css">
+    <% if (isDefense) { %>
+    <link rel="stylesheet" type="text/css" href="/defense.css">
+    <% } %>
     <script async defer src="https://buttons.github.io/buttons.js"></script>
     <script src="./index.js"></script>
     <title><%- title %></title>
@@ -35,21 +59,25 @@
         <% } %>
             <% } %>
 
-                <body>
+                <body data-page="<%= isDefense ? 'defense' : 'tutorial' %>" data-lang="<%= pageLang %>">
 
                     <div id='header'>
                         <div class='header-inside'>
                             <div class='title-left'>
                                 <div class='title-wrapper'>
                                     <div class='title-wrapper2'>
-                                        <div class='title'>Learn Makefiles</div>
-                                        <div class='subtitle'>With the tastiest examples</div>
+                                        <div class='title'><%= chrome.learn %></div>
+                                        <div class='subtitle'><%= chrome.subtitle %></div>
                                     </div>
                                 </div>
 
                                 <div class='intro-buttons'>
-                                    <a href='#getting-started'>Start the Tutorial</a>
-                                    <a href='#makefile-cookbook'>Makefile Cookbook</a>
+                                    <a href='/#getting-started'><%= chrome.start %></a>
+                                    <a href='/#makefile-cookbook'><%= chrome.cookbook %></a>
+                                    <a href='/42-defense.html' id='nav-42-link'><%= chrome.defense %></a>
+                                    <% if (hasAlternate) { %>
+                                    <a class='lang-toggle' data-lang-toggle href='<%= alternateUrl %>'><%= alternateLabelText %></a>
+                                    <% } %>
                                 </div>
                                 <div class='social-buttons'>
                                     <a href='https://github.com/theicfire/makefiletutorial'><img
@@ -67,7 +95,7 @@
                     <div class='body-wrapper'>
                         <div id="left">
                             <div class="sidebar-header">
-                                <div class='sidebar-title'><a href='#top'>Makefile Tutorial</a></div>
+                                <div class='sidebar-title'><a href='<%= isDefense ? "/" : "#top" %>'><%= chrome.sidebar %></a></div>
                                 <div class='social-buttons'>
                                     <a href='https://github.com/theicfire/makefiletutorial'><img
                                             src='/assets/github.png' /></a>
@@ -90,6 +118,13 @@
                             </div>
                         </div>
                     </div>
+
+                    <% if (isDefense) { %>
+                    <script src="./defense-engine.js" defer></script>
+                    <script src="./defense-state.js" defer></script>
+                    <script src="./defense-data.js" defer></script>
+                    <script src="./42-defense.js" defer></script>
+                    <% } %>
 
                 </body>
 

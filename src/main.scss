@@ -188,15 +188,14 @@ body {
   }
   .intro-buttons {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     flex-flow: row wrap;
+    gap: 16px;
     text-align: center;
     @media (max-width: $mobile-phone-max) {
       flex-direction: column;
       margin-bottom: 8px;
-    }
-    a:first-child {
-      margin-right: 16px;
+      gap: 0;
     }
     a {
       @media (max-width: $mobile-phone-max) {

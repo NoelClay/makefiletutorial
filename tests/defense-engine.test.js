@@ -60,3 +60,63 @@ assert.strictEqual(s.completed, false);
 assert.strictEqual(s.files['app'].exists, false);
 assert.deepStrictEqual(s.metrics, { compiles: 0, links: 0, archives: 0, relinks: 0 });
 console.log('defense-engine relink tests passed');
+
+// initial mmd-mp build creates .d files and links
+sim = createLab('header');
+s = sim.dispatch({ type: 'make' });
+assert.strictEqual(s.files['app'].exists, true);
+assert.strictEqual(s.dFiles['main.d'], 'main.o: main.c main.h\nmain.h:\n');
+assert.strictEqual(s.dFiles['utils.d'], 'utils.o: utils.c\n');
+assert.strictEqual(s.completed, false);
+
+// edit header in mmd-mp -> only main.o recompiles + link, completes lab
+const compilesBefore = s.metrics.compiles;
+s = sim.dispatch({ type: 'edit', file: 'main.h' });
+s = sim.dispatch({ type: 'make' });
+assert.strictEqual(s.metrics.compiles, compilesBefore + 1);
+assert.strictEqual(s.metrics.links, 2);
+assert.strictEqual(s.completed, true);
+const lastCmd = s.logs.filter(l => l.kind === 'cmd').slice(-2);
+assert.ok(/main\.c/.test(lastCmd[0].text));
+assert.ok(/app/.test(lastCmd[1].text));
+
+// off mode: header edit does not rebuild and warns stale
+sim = createLab('header');
+s = sim.dispatch({ type: 'setSetting', key: 'depMode', value: 'off' });
+s = sim.dispatch({ type: 'make' });
+assert.strictEqual(s.dFiles['main.d'], undefined);
+s = sim.dispatch({ type: 'edit', file: 'main.h' });
+s = sim.dispatch({ type: 'make' });
+assert.strictEqual(s.staleHeader, true);
+assert.strictEqual(s.metrics.links, 1);
+assert.strictEqual(s.completed, false);
+
+// mmd only: deleting header gives make-level no-rule error
+sim = createLab('header');
+sim.dispatch({ type: 'setSetting', key: 'depMode', value: 'mmd' });
+sim.dispatch({ type: 'make' });
+const before = sim.getState().metrics;
+sim.dispatch({ type: 'delete', file: 'main.h' });
+s = sim.dispatch({ type: 'make' });
+assert.ok(s.logs.some(l => l.kind === 'error' && /No rule to make target 'main\.h'/.test(l.text)));
+assert.strictEqual(s.metrics.compiles, before.compiles);
+assert.strictEqual(s.metrics.links, before.links);
+
+// mmd-mp: deleting header reaches compiler error, no link
+sim = createLab('header');
+sim.dispatch({ type: 'make' });
+const beforeMp = sim.getState().metrics;
+sim.dispatch({ type: 'delete', file: 'main.h' });
+s = sim.dispatch({ type: 'make' });
+assert.ok(s.logs.some(l => l.kind === 'error' && /main\.h/.test(l.text)));
+assert.strictEqual(s.metrics.links, beforeMp.links);
+assert.strictEqual(s.metrics.compiles, beforeMp.compiles + 1);
+
+// restore + clean removes .d
+s = sim.dispatch({ type: 'restore', file: 'main.h' });
+assert.strictEqual(s.files['main.h'].exists, true);
+s = sim.dispatch({ type: 'make', target: 'clean' });
+assert.deepStrictEqual(s.dFiles, {});
+assert.strictEqual(s.files['main.o'].exists, false);
+assert.strictEqual(s.files['app'].exists, true);
+console.log('defense-engine header tests passed');

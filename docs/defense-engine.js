@@ -108,6 +108,7 @@
     }
 
     function runAll() {
+      state.relinkWarning = false;
       var pairs = [
         ['main.c', 'main.o'],
         ['utils.c', 'utils.o']
@@ -146,6 +147,7 @@
     }
 
     function runClean(removeApp) {
+      state.relinkWarning = false;
       log(state, 'cmd', 'rm -f main.o utils.o');
       state.files['main.o'] = fileState(false, null);
       state.files['utils.o'] = fileState(false, null);
@@ -510,6 +512,7 @@
     }
 
     function runAll() {
+      state.relinkWarning = false;
       var compilesThisRun = 0;
 
       if (objectNeedsBuild('main.c', 'main.o')) {
@@ -527,6 +530,7 @@
     }
 
     function runBonus() {
+      state.relinkWarning = false;
       var compilesThisRun = 0;
 
       if (objectNeedsBuild('main.c', 'main.o')) {
@@ -560,6 +564,7 @@
     }
 
     function runClean(removeApp) {
+      state.relinkWarning = false;
       log(state, 'cmd', 'rm -f main.o bonus.o');
       state.files['main.o'] = fileState(false, null);
       state.files['bonus.o'] = fileState(false, null);

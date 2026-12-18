@@ -48,6 +48,7 @@ assert.strictEqual(s.completed, false);
 s = sim.dispatch({ type: 'make', target: 'clean' });
 assert.strictEqual(s.files['main.o'].exists, false);
 assert.strictEqual(s.files['app'].exists, true);
+assert.strictEqual(s.relinkWarning, false); // warning reflects the latest run only
 s = sim.dispatch({ type: 'make', target: 'fclean' });
 assert.strictEqual(s.files['app'].exists, false);
 s = sim.dispatch({ type: 'make', target: 're' });
@@ -144,6 +145,12 @@ assert.strictEqual(s.metrics.links, 3);
 assert.strictEqual(s.metrics.relinks, 1);
 assert.strictEqual(s.relinkWarning, true);
 assert.strictEqual(s.completed, false);
+
+// switching to guarded and running again clears the stale relink warning
+s = sim.dispatch({ type: 'setSetting', key: 'bonusMode', value: 'guarded' });
+s = sim.dispatch({ type: 'make', target: 'bonus' });
+assert.strictEqual(s.relinkWarning, false);
+assert.strictEqual(s.metrics.relinks, 1);
 
 // editing bonus.c in guarded mode rebuilds bonus.o and links
 sim = createLab('bonus');

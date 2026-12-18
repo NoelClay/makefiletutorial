@@ -18,7 +18,7 @@
     defense: '42 Defense Story',
     sidebar: 'Makefile Tutorial'
   };
-%>
+-%>
 <!doctype html>
 <html lang="<%= pageLang %>">
 
@@ -28,9 +28,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="./main.css">
     <link rel="stylesheet" type="text/css" href="./code.css">
-<% if (isDefense) { %>
+<% if (isDefense) { -%>
     <link rel="stylesheet" type="text/css" href="/defense.css">
-<% } %>
+<% } -%>
     <script async defer src="https://buttons.github.io/buttons.js"></script>
     <script src="./index.js"></script>
     <title><%- title %></title>
@@ -119,13 +119,13 @@
                         </div>
                     </div>
 
-<% if (isDefense) { %>
+<% if (isDefense) { -%>
                     <script src="./defense-engine.js" defer></script>
                     <script src="./defense-state.js" defer></script>
                     <script src="./defense-data.js" defer></script>
                     <script src="./42-defense.js" defer></script>
-<% } %>
 
+<% } -%>
                 </body>
 
 </html>

@@ -120,3 +120,61 @@ assert.deepStrictEqual(s.dFiles, {});
 assert.strictEqual(s.files['main.o'].exists, false);
 assert.strictEqual(s.files['app'].exists, true);
 console.log('defense-engine header tests passed');
+
+// guarded bonus: make -> make bonus -> make bonus is no-op and completes
+sim = createLab('bonus');
+s = sim.dispatch({ type: 'make' });
+assert.strictEqual(s.metrics.links, 1);
+assert.strictEqual(s.completed, false);
+s = sim.dispatch({ type: 'make', target: 'bonus' });
+assert.strictEqual(s.metrics.compiles, 2); // main.o + bonus.o through compile count
+assert.strictEqual(s.metrics.links, 2);
+s = sim.dispatch({ type: 'make', target: 'bonus' });
+assert.strictEqual(s.metrics.links, 2);
+assert.strictEqual(s.metrics.relinks, 0);
+assert.strictEqual(s.completed, true);
+
+// naive bonus always links on make bonus
+sim = createLab('bonus');
+sim.dispatch({ type: 'setSetting', key: 'bonusMode', value: 'naive' });
+sim.dispatch({ type: 'make' });
+sim.dispatch({ type: 'make', target: 'bonus' });
+s = sim.dispatch({ type: 'make', target: 'bonus' });
+assert.strictEqual(s.metrics.links, 3);
+assert.strictEqual(s.metrics.relinks, 1);
+assert.strictEqual(s.relinkWarning, true);
+assert.strictEqual(s.completed, false);
+
+// editing bonus.c in guarded mode rebuilds bonus.o and links
+sim = createLab('bonus');
+sim.dispatch({ type: 'make' });
+sim.dispatch({ type: 'make', target: 'bonus' });
+const beforeEdit = sim.getState().metrics;
+sim.dispatch({ type: 'edit', file: 'bonus.c' });
+s = sim.dispatch({ type: 'make', target: 'bonus' });
+assert.strictEqual(s.metrics.compiles, beforeEdit.compiles + 1);
+assert.strictEqual(s.metrics.links, beforeEdit.links + 1);
+assert.strictEqual(s.metrics.relinks, 0);
+
+// archive lab: ar rcs, no repeat, bonus members, stale member retention
+sim = createLab('archive');
+s = sim.dispatch({ type: 'make' });
+assert.strictEqual(s.metrics.archives, 1);
+assert.deepStrictEqual(s.archiveMembers, ['ft_isalpha.o']);
+assert.strictEqual(s.completed, false);
+s = sim.dispatch({ type: 'make' });
+assert.strictEqual(s.metrics.archives, 1);
+assert.strictEqual(s.completed, true);
+s = sim.dispatch({ type: 'make', target: 'bonus' });
+assert.strictEqual(s.metrics.archives, 2);
+assert.deepStrictEqual(s.archiveMembers, ['ft_isalpha.o', 'ft_bonus.o']);
+s = sim.dispatch({ type: 'make', target: 'bonus' });
+assert.strictEqual(s.metrics.archives, 2);
+sim.dispatch({ type: 'edit', file: 'ft_isalpha.c' });
+s = sim.dispatch({ type: 'make' });
+assert.strictEqual(s.metrics.archives, 3);
+assert.deepStrictEqual(s.archiveMembers, ['ft_isalpha.o', 'ft_bonus.o']);
+s = sim.dispatch({ type: 'make', target: 'fclean' });
+assert.strictEqual(s.files['libft.a'].exists, false);
+assert.deepStrictEqual(s.archiveMembers, []);
+console.log('defense-engine bonus/archive tests passed');

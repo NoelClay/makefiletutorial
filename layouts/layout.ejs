@@ -28,9 +28,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="./main.css">
     <link rel="stylesheet" type="text/css" href="./code.css">
-    <% if (isDefense) { %>
+<% if (isDefense) { %>
     <link rel="stylesheet" type="text/css" href="/defense.css">
-    <% } %>
+<% } %>
     <script async defer src="https://buttons.github.io/buttons.js"></script>
     <script src="./index.js"></script>
     <title><%- title %></title>
@@ -74,10 +74,10 @@
                                 <div class='intro-buttons'>
                                     <a href='/#getting-started'><%= chrome.start %></a>
                                     <a href='/#makefile-cookbook'><%= chrome.cookbook %></a>
-                                    <a href='/42-defense.html' id='nav-42-link'><%= chrome.defense %></a>
-                                    <% if (hasAlternate) { %>
+                                    <a href='/<%= pageLang === "ko" ? "42-defense.ko.html" : "42-defense.html" %>' id='nav-42-link'><%= chrome.defense %></a>
+<% if (hasAlternate) { %>
                                     <a class='lang-toggle' data-lang-toggle href='<%= alternateUrl %>'><%= alternateLabelText %></a>
-                                    <% } %>
+<% } %>
                                 </div>
                                 <div class='social-buttons'>
                                     <a href='https://github.com/theicfire/makefiletutorial'><img
@@ -119,12 +119,12 @@
                         </div>
                     </div>
 
-                    <% if (isDefense) { %>
+<% if (isDefense) { %>
                     <script src="./defense-engine.js" defer></script>
                     <script src="./defense-state.js" defer></script>
                     <script src="./defense-data.js" defer></script>
                     <script src="./42-defense.js" defer></script>
-                    <% } %>
+<% } %>
 
                 </body>
 

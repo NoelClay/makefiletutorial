@@ -199,11 +199,18 @@ $line: #dfe6e6;
   }
 }
 
-.intro-buttons .lang-toggle {
-  background-color: #586e75;
+#right .defense-hero a.defense-cta,
+#right .defense-hero a.defense-cta:hover {
+  color: #fdf6e3;
+  text-decoration: none;
 }
 
-.intro-buttons .lang-toggle:hover {
+#header .intro-buttons a.lang-toggle {
+  background-color: #586e75;
+  color: #ffffff;
+}
+
+#header .intro-buttons a.lang-toggle:hover {
   background-color: #4b5f66;
 }
 

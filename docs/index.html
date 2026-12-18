@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 
@@ -7,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="./main.css">
     <link rel="stylesheet" type="text/css" href="./code.css">
+
     <script async defer src="https://buttons.github.io/buttons.js"></script>
     <script src="./index.js"></script>
     <title>Makefile Tutorial By Example</title>
@@ -23,7 +25,7 @@
 
 
 
-                <body>
+                <body data-page="tutorial" data-lang="en">
 
                     <div id='header'>
                         <div class='header-inside'>
@@ -36,8 +38,10 @@
                                 </div>
 
                                 <div class='intro-buttons'>
-                                    <a href='#getting-started'>Start the Tutorial</a>
-                                    <a href='#makefile-cookbook'>Makefile Cookbook</a>
+                                    <a href='/#getting-started'>Start the Tutorial</a>
+                                    <a href='/#makefile-cookbook'>Makefile Cookbook</a>
+                                    <a href='/42-defense.html' id='nav-42-link'>42 Defense Story</a>
+
                                 </div>
                                 <div class='social-buttons'>
                                     <a href='https://github.com/theicfire/makefiletutorial'><img
@@ -586,6 +590,7 @@
                             <div class="content">
                                 <p><b>I built this guide because I could never quite wrap my head around Makefiles.</b> They seemed awash with hidden rules and esoteric symbols, and asking simple questions didn’t yield simple answers. To solve this, I sat down for several weekends and read everything I could about Makefiles. I&#39;ve condensed the most critical knowledge into this guide. Each topic has a brief description and a self contained example that you can run yourself.</p>
 <p>If you mostly understand Make, consider checking out the <a href="#makefile-cookbook">Makefile Cookbook</a>, which has a template for medium sized projects with ample comments about what each part of the Makefile is doing.</p>
+<p>Preparing for 42 School? Continue into the interactive <a href="/42-defense.html">42 Defense Story</a> (or read it in <a href="/42-defense.ko.html">한국어</a>): four Make labs, defense checks, and evaluation-ready templates.</p>
 <p>Good luck, and I hope you are able to slay the confusing world of Makefiles!</p>
 <h1 id="getting-started">Getting Started</h1>
 <h2 id="why-do-makefiles-exist">Why do Makefiles exist?</h2>
@@ -695,7 +700,7 @@ modified. But it&#39;s important to realize that this isn&#39;t always the case.
 <li>It&#39;s a target that is not first (the default), and not a prerequisite. That means it&#39;ll never run unless you explicitly call <code>make clean</code></li>
 <li>It&#39;s not intended to be a filename. If you happen to have a file named <code>clean</code>, this target won&#39;t run, which is not what we want. See <code>.PHONY</code> later in this tutorial on how to fix this</li>
 </ul>
-<pre><code class="hljs makefile"><span class="hljs-section">some_file: </span>
+<pre><code class="hljs makefile"><span class="hljs-section">some_file:</span>
 	touch some_file
 
 <span class="hljs-section">clean:</span>
@@ -729,7 +734,7 @@ b := 'one two' <span class="hljs-comment"># Not recommended. b is set to the str
 	echo ${x}
 
 	<span class="hljs-comment"># Bad practice, but works</span>
-	echo $x </code></pre>
+	echo $x</code></pre>
 <h1 id="targets">Targets</h1>
 <h2 id="the-all-target">The all target</h2>
 <!--  (Section 4.4) -->
@@ -779,7 +784,7 @@ thing_right := <span class="hljs-variable">$(<span class="hljs-built_in">wildcar
 <span class="hljs-section">one: <span class="hljs-variable">$(thing_wrong)</span></span>
 
 <span class="hljs-comment"># Stays as *.o if there are no files that match this pattern :(</span>
-<span class="hljs-section">two: *.o </span>
+<span class="hljs-section">two: *.o</span>
 
 <span class="hljs-comment"># Works as you would expect! In this case, it does nothing.</span>
 <span class="hljs-section">three: <span class="hljs-variable">$(thing_right)</span></span>
@@ -915,7 +920,7 @@ src_files = foo.raw bar.c lose.c
 
 <span class="hljs-section">all: <span class="hljs-variable">$(obj_files)</span></span>
 <span class="hljs-comment"># Note: PHONY is important here. Without it, implicit rules will try to build the executable "all", since the prereqs are ".o" files.</span>
-<span class="hljs-meta"><span class="hljs-meta-keyword">.PHONY</span>: all </span>
+<span class="hljs-meta"><span class="hljs-meta-keyword">.PHONY</span>: all</span>
 
 <span class="hljs-comment"># Ex 1: .o files depend on .c files. Though we don't actually make the .o file.</span>
 <span class="hljs-variable">$(<span class="hljs-built_in">filter</span> %.o,<span class="hljs-variable">$(obj_files)</span>)</span>: %.o: %.c
@@ -923,7 +928,7 @@ src_files = foo.raw bar.c lose.c
 
 <span class="hljs-comment"># Ex 2: .result files depend on .raw files. Though we don't actually make the .result file.</span>
 <span class="hljs-variable">$(<span class="hljs-built_in">filter</span> %.result,<span class="hljs-variable">$(obj_files)</span>)</span>: %.result: %.raw
-	echo <span class="hljs-string">"target: <span class="hljs-variable">$@</span> prereq: <span class="hljs-variable">$&lt;</span>"</span> 
+	echo <span class="hljs-string">"target: <span class="hljs-variable">$@</span> prereq: <span class="hljs-variable">$&lt;</span>"</span>
 
 %.c %.raw:
 	touch <span class="hljs-variable">$@</span>
@@ -959,14 +964,15 @@ src_files = foo.raw bar.c lose.c
 <h1 id="commands-and-execution">Commands and execution</h1>
 <h2 id="command-echoingsilencing">Command Echoing/Silencing</h2>
 <!--  (Section 5.1) -->
-<p>Add an <code>@</code> before a command to stop it from being printed<br>You can also run make with <code>-s</code> to add an <code>@</code> before each line  </p>
-<pre><code class="hljs makefile"><span class="hljs-section">all: </span>
+<p>Add an <code>@</code> before a command to stop it from being printed
+You can also run make with <code>-s</code> to add an <code>@</code> before each line</p>
+<pre><code class="hljs makefile"><span class="hljs-section">all:</span>
 	@echo <span class="hljs-string">"This make line will not be printed"</span>
 	echo <span class="hljs-string">"But this will"</span></code></pre>
 <h2 id="command-execution">Command Execution</h2>
 <!--  (Section 5.2) -->
 <p>Each command is run in a new shell (or at least the effect is as such)</p>
-<pre><code class="hljs makefile"><span class="hljs-section">all: </span>
+<pre><code class="hljs makefile"><span class="hljs-section">all:</span>
 	cd ..
 	<span class="hljs-comment"># The cd above does not affect this line, because each command is effectively run in a new shell</span>
 	echo `pwd`
@@ -997,7 +1003,9 @@ src_files = foo.raw bar.c lose.c
 	echo <span class="hljs-variable">$(make_var)</span></code></pre>
 <h2 id="error-handling-with--k--i-and--">Error handling with <code>-k</code>, <code>-i</code>, and <code>-</code></h2>
 <!--  (Section 5.4) -->
-<p>Add <code>-k</code> when running make to continue running even in the face of errors. Helpful if you want to see all the errors of Make at once.<br>Add a <code>-</code> before a command to suppress the error<br>Add <code>-i</code> to make to have this happen for every command.</p>
+<p>Add <code>-k</code> when running make to continue running even in the face of errors. Helpful if you want to see all the errors of Make at once.
+Add a <code>-</code> before a command to suppress the error
+Add <code>-i</code> to make to have this happen for every command.</p>
 <!--  (Section 5.4) -->
 <pre><code class="hljs makefile"><span class="hljs-section">one:</span>
 	<span class="hljs-comment"># This error will be printed but ignored, and make will continue to run</span>
@@ -1054,11 +1062,11 @@ cooly = <span class="hljs-string">"The subdirectory can see me!"</span>
 <span class="hljs-section">clean:</span>
 	rm -rf subdir</code></pre>
 <!--  (Section 5.6) -->
-<p>You need to export variables to have them run in the shell as well.  </p>
+<p>You need to export variables to have them run in the shell as well.</p>
 <pre><code class="hljs makefile">one=this will only work locally
 <span class="hljs-keyword">export</span> two=we can run subcommands with this
 
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	@echo <span class="hljs-variable">$(one)</span>
 	@echo $$one
 	@echo <span class="hljs-variable">$(two)</span>
@@ -1084,14 +1092,14 @@ cooly = <span class="hljs-string">"The subdirectory can see me!"</span>
 <h2 id="arguments-to-make">Arguments to make</h2>
 <!--  (Section 9) -->
 
-<p>There&#39;s a nice <a href="http://www.gnu.org/software/make/manual/make.html#Options-Summary">list of options</a> that can be run from make. Check out <code>--dry-run</code>, <code>--touch</code>, <code>--old-file</code>. </p>
+<p>There&#39;s a nice <a href="http://www.gnu.org/software/make/manual/make.html#Options-Summary">list of options</a> that can be run from make. Check out <code>--dry-run</code>, <code>--touch</code>, <code>--old-file</code>.</p>
 <p>You can have multiple targets to make, i.e. <code>make clean run test</code> runs the <code>clean</code> goal, then <code>run</code>, and then <code>test</code>.</p>
 <h1 id="variables-pt-2">Variables Pt. 2</h1>
 <h2 id="flavors-and-modification">Flavors and modification</h2>
 <!-- (6.1, 6.2, 6.3) -->
-<p>There are two flavors of variables:  </p>
+<p>There are two flavors of variables:</p>
 <ul>
-<li>recursive (use <code>=</code>) - only looks for the variables when the command is <em>used</em>, not when it&#39;s <em>defined</em>.  </li>
+<li>recursive (use <code>=</code>) - only looks for the variables when the command is <em>used</em>, not when it&#39;s <em>defined</em>.</li>
 <li>simply expanded (use <code>:=</code>) - like normal imperative programming -- only those defined so far get expanded</li>
 </ul>
 <pre><code class="hljs makefile"><span class="hljs-comment"># Recursive variable. This will print "later" below</span>
@@ -1101,22 +1109,22 @@ two := two ${later_variable}
 
 later_variable = later
 
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	echo <span class="hljs-variable">$(one)</span>
 	echo <span class="hljs-variable">$(two)</span></code></pre>
-<p>Simply expanded (using <code>:=</code>) allows you to append to a variable. Recursive definitions will give an infinite loop error.  </p>
+<p>Simply expanded (using <code>:=</code>) allows you to append to a variable. Recursive definitions will give an infinite loop error.</p>
 <pre><code class="hljs makefile">one = hello
 <span class="hljs-comment"># one gets defined as a simply expanded variable (:=) and thus can handle appending</span>
 one := ${one} there
 
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	echo <span class="hljs-variable">$(one)</span></code></pre>
 <p><code>?=</code> only sets variables if they have not yet been set</p>
 <pre><code class="hljs makefile">one = hello
 one ?= will not be set
 two ?= will be set
 
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	echo <span class="hljs-variable">$(one)</span>
 	echo <span class="hljs-variable">$(two)</span></code></pre>
 <p>Spaces at the end of a line are not stripped, but those at the start are. To make a variable with a single space, use <code>$(nullstring)</code></p>
@@ -1126,18 +1134,18 @@ after = <span class="hljs-variable">$(with_spaces)</span>there
 nullstring =
 space = <span class="hljs-variable">$(nullstring)</span> <span class="hljs-comment"># Make a variable with a single space.</span>
 
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	echo <span class="hljs-string">"<span class="hljs-variable">$(after)</span>"</span>
 	echo start<span class="hljs-string">"<span class="hljs-variable">$(space)</span>"</span>end</code></pre>
 <p>An undefined variable is actually an empty string!</p>
-<pre><code class="hljs makefile"><span class="hljs-section">all: </span>
+<pre><code class="hljs makefile"><span class="hljs-section">all:</span>
 	<span class="hljs-comment"># Undefined variables are just empty strings!</span>
 	echo <span class="hljs-variable">$(nowhere)</span></code></pre>
 <p>Use <code>+=</code> to append</p>
 <pre><code class="hljs makefile">foo := start
 foo += more
 
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	echo <span class="hljs-variable">$(foo)</span></code></pre>
 <p><a href="#string-substitution">String Substitution</a> is also a really common and useful way to modify variables. Also check out <a href="https://www.gnu.org/software/make/manual/html_node/Text-Functions.html#Text-Functions">Text Functions</a> and <a href="https://www.gnu.org/software/make/manual/html_node/File-Name-Functions.html#File-Name-Functions">Filename Functions</a>.</p>
 <h2 id="command-line-arguments-and-override">Command line arguments and override</h2>
@@ -1148,7 +1156,7 @@ Here we ran make with <code>make option_one=hi</code></p>
 <span class="hljs-keyword">override</span> option_one = did_override
 <span class="hljs-comment"># Does not override command line arguments</span>
 option_two = not_override
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	echo <span class="hljs-variable">$(option_one)</span>
 	echo <span class="hljs-variable">$(option_two)</span></code></pre>
 <h2 id="list-of-commands-and-define">List of commands and define</h2>
@@ -1162,7 +1170,7 @@ option_two = not_override
 echo $$blah
 <span class="hljs-keyword">endef</span>
 
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	@echo <span class="hljs-string">"This prints 'I was set'"</span>
 	@<span class="hljs-variable">$(one)</span>
 	@echo <span class="hljs-string">"This does not print 'I was set' because each command runs in a separate shell"</span>
@@ -1172,7 +1180,7 @@ echo $$blah
 <p>Variables can be set for specific targets</p>
 <pre><code class="hljs makefile"><span class="hljs-section">all: one = cool</span>
 
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	echo one is defined: <span class="hljs-variable">$(one)</span>
 
 <span class="hljs-section">other:</span>
@@ -1182,7 +1190,7 @@ echo $$blah
 <p>You can set variables for specific target <em>patterns</em></p>
 <pre><code class="hljs makefile"><span class="hljs-section">%.c: one = cool</span>
 
-<span class="hljs-section">blah.c: </span>
+<span class="hljs-section">blah.c:</span>
 	echo one is defined: <span class="hljs-variable">$(one)</span>
 
 <span class="hljs-section">other:</span>
@@ -1237,7 +1245,7 @@ foo = <span class="hljs-variable">$(bar)</span>
 <!--  (Section 8.1) -->
 <p><em>Functions</em> are mainly just for text processing. Call functions with <code>$(fn, arguments)</code> or <code>${fn, arguments}</code>. Make has a decent amount of <a href="https://www.gnu.org/software/make/manual/html_node/Functions.html">builtin functions</a>.</p>
 <pre><code class="hljs makefile">bar := ${subst not,<span class="hljs-string">"totally"</span>, <span class="hljs-string">"I am not superman"</span>}
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	@echo <span class="hljs-variable">$(bar)</span>
 </code></pre>
 <p>If you want to replace spaces or commas, use variables</p>
@@ -1247,7 +1255,7 @@ space := <span class="hljs-variable">$(empty)</span> <span class="hljs-variable"
 foo := a b c
 bar := <span class="hljs-variable">$(<span class="hljs-built_in">subst</span> <span class="hljs-variable">$(space)</span>,<span class="hljs-variable">$(comma)</span>,<span class="hljs-variable">$(foo)</span>)</span>
 
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	@echo <span class="hljs-variable">$(bar)</span></code></pre>
 <p>Do NOT include spaces in the arguments after the first. That will be seen as part of the string.</p>
 <pre><code class="hljs makefile">comma := ,
@@ -1256,11 +1264,11 @@ space := <span class="hljs-variable">$(empty)</span> <span class="hljs-variable"
 foo := a b c
 bar := <span class="hljs-variable">$(<span class="hljs-built_in">subst</span> <span class="hljs-variable">$(space)</span>, <span class="hljs-variable">$(comma)</span> , <span class="hljs-variable">$(foo)</span>)</span> <span class="hljs-comment"># Watch out!</span>
 
-<span class="hljs-section">all: </span>
+<span class="hljs-section">all:</span>
 	<span class="hljs-comment"># Output is ", a , b , c". Notice the spaces introduced</span>
 	@echo <span class="hljs-variable">$(bar)</span>
 </code></pre>
-<!-- # 8.2, 8.3, 8.9 TODO do something about the fns   
+<!-- # 8.2, 8.3, 8.9 TODO do something about the fns
 # TODO 8.7 origin fn? Better in documentation?
 -->
 
@@ -1283,7 +1291,8 @@ three := $(foo:.o=.c)
 	echo <span class="hljs-variable">$(three)</span></code></pre>
 <h2 id="the-foreach-function">The foreach function</h2>
 <!--  (Section 8.4) -->
-<p>The foreach function looks like this: <code>$(foreach var,list,text)</code>. It converts one list of words (separated by spaces) to another. <code>var</code> is set to each word in list, and <code>text</code> is expanded for each word.<br>This appends an exclamation after each word:</p>
+<p>The foreach function looks like this: <code>$(foreach var,list,text)</code>. It converts one list of words (separated by spaces) to another. <code>var</code> is set to each word in list, and <code>text</code> is expanded for each word.
+This appends an exclamation after each word:</p>
 <pre><code class="hljs makefile">foo := who are you
 <span class="hljs-comment"># For each "word" in foo, output that same word with an exclamation after</span>
 bar := <span class="hljs-variable">$(<span class="hljs-built_in">foreach</span> wrd,<span class="hljs-variable">$(foo)</span>,<span class="hljs-variable">$(wrd)</span>!)</span>
@@ -1312,7 +1321,7 @@ bar := <span class="hljs-variable">$(<span class="hljs-built_in">if</span> <span
 <h2 id="the-shell-function">The shell function</h2>
 <!--  (Section 8.8) -->
 <p>shell - This calls the shell, but it replaces newlines with spaces!</p>
-<pre><code class="hljs makefile"><span class="hljs-section">all: </span>
+<pre><code class="hljs makefile"><span class="hljs-section">all:</span>
 	@echo <span class="hljs-variable">$(<span class="hljs-built_in">shell</span> ls -la)</span> <span class="hljs-comment"># Very ugly because the newlines are gone!</span></code></pre>
 <h2 id="the-filter-function">The filter function</h2>
 <p>The <code>filter</code> function is used to select certain elements from a list that match a specific pattern. For example, this will select all elements in <code>obj_files</code> that end with <code>.o</code>.</p>
@@ -1360,7 +1369,7 @@ You can also do this globallyish with the variable VPATH</p>
 </code></pre>
 <h2 id="multiline">Multiline</h2>
 <p>The backslash (&quot;\&quot;) character gives us the ability to use multiple lines when the commands are too long</p>
-<pre><code class="hljs makefile"><span class="hljs-section">some_file: </span>
+<pre><code class="hljs makefile"><span class="hljs-section">some_file:</span>
 	echo This line is too long, so \
 		it is broken up into multiple lines</code></pre>
 <h2 id="phony">.phony</h2>
@@ -1376,7 +1385,8 @@ You can also do this globallyish with the variable VPATH</p>
 <h2 id="delete_on_error">.delete_on_error</h2>
 <!-- (Section 5.4) -->
 
-<p>The make tool will stop running a rule (and will propogate back to prerequisites) if a command returns a nonzero exit status.<br><code>DELETE_ON_ERROR</code> will delete the target of a rule if the rule fails in this manner. This will happen for all targets, not just the one it is before like PHONY. It&#39;s a good idea to always use this, even though make does not for historical reasons.  </p>
+<p>The make tool will stop running a rule (and will propagate back to prerequisites) if a command returns a nonzero exit status.
+<code>DELETE_ON_ERROR</code> will delete the target of a rule if the rule fails in this manner. This will happen for all targets, not just the one it is before like PHONY. It&#39;s a good idea to always use this, even though make does not for historical reasons.</p>
 <pre><code class="hljs makefile"><span class="hljs-section">.DELETE_ON_ERROR:</span>
 <span class="hljs-section">all: one two</span>
 
@@ -1444,17 +1454,17 @@ CPPFLAGS := <span class="hljs-variable">$(INC_FLAGS)</span> -MMD -MP
 TODO: This example fails initially because blah.d doesn't exist. I'm not sure how to fix this example, there are probably better ones out there..
 
 # Generating Prerequisites Automatically (Section 4.12)
-Example requires: blah.c  
-Generating prereqs automatically  
-This makes one small makefile per source file  
-Notes:  
-1) $$ is the current process id in bash. $$$$ is just $$, with escaping. We use it to make a temporary file, that doesn't interfere with others if there is some parallel builds going on.  
-2) cc -MM outputs a makefile line. This is the magic that generates prereqs automatically, by looking at the code itself  
-3) The purpose of the sed command is to translate (for example):  
-    main.o : main.c defs.h  
-    into:  
-    main.o main.d : main.c defs.h  
-4) Running `make clean` will rerun the rm -f ... rule because the include line wants to include an up to date version of the file. There is such a target that updates it, so it runs that rule before including the file.  
+Example requires: blah.c
+Generating prereqs automatically
+This makes one small makefile per source file
+Notes:
+1) $$ is the current process id in bash. $$$$ is just $$, with escaping. We use it to make a temporary file, that doesn't interfere with others if there is some parallel builds going on.
+2) cc -MM outputs a makefile line. This is the magic that generates prereqs automatically, by looking at the code itself
+3) The purpose of the sed command is to translate (for example):
+    main.o : main.c defs.h
+    into:
+    main.o main.d : main.c defs.h
+4) Running `make clean` will rerun the rm -f ... rule because the include line wants to include an up to date version of the file. There is such a target that updates it, so it runs that rule before including the file.
 ```makefile
 # Run make init first, then run make
 # This outputs
@@ -1482,6 +1492,8 @@ include $(sources:.c=.d)
                             </div>
                         </div>
                     </div>
+
+
 
                 </body>
 

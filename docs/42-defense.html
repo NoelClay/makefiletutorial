@@ -1,0 +1,691 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="./main.css">
+    <link rel="stylesheet" type="text/css" href="./code.css">
+
+    <link rel="stylesheet" type="text/css" href="/defense.css">
+
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+    <script src="./index.js"></script>
+    <title>42 Defense Story</title>
+    <meta name="description" content="Makefile Tutorial by Example">
+    <meta name="keywords" content="makefile make file tutorial">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Makefile Tutorial by Example">
+    <meta property="og:description" content="Makefile Tutorial by Example">
+    <meta property="og:url" content="https://makefiletutorial.com">
+    <meta property="og:site_name" content="Makefile Tutorial">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+
+
+                <body data-page="defense" data-lang="en">
+
+                    <div id='header'>
+                        <div class='header-inside'>
+                            <div class='title-left'>
+                                <div class='title-wrapper'>
+                                    <div class='title-wrapper2'>
+                                        <div class='title'>Learn Makefiles</div>
+                                        <div class='subtitle'>With the tastiest examples</div>
+                                    </div>
+                                </div>
+
+                                <div class='intro-buttons'>
+                                    <a href='/#getting-started'>Start the Tutorial</a>
+                                    <a href='/#makefile-cookbook'>Makefile Cookbook</a>
+                                    <a href='/42-defense.html' id='nav-42-link'>42 Defense Story</a>
+
+                                    <a class='lang-toggle' data-lang-toggle href='/42-defense.ko.html'>한국어</a>
+
+                                </div>
+                                <div class='social-buttons'>
+                                    <a href='https://github.com/theicfire/makefiletutorial'><img
+                                            src='/assets/github.png' /></a>
+                                    <a href='https://twitter.com/chaselambda'><img src='/assets/twitter.png' /></a>
+                                    <span class='github-stars'><a class="github-button"
+                                            href="https://github.com/theicfire/makefiletutorial"
+                                            data-icon="octicon-star" data-show-count="true"
+                                            aria-label="Star ntkme/github-buttons on GitHub">Star</a></span>
+                                </div>
+                            </div>
+                            <img class='title-pic' src='/assets/pie_ingredients.png' />
+                        </div>
+                    </div>
+                    <div class='body-wrapper'>
+                        <div id="left">
+                            <div class="sidebar-header">
+                                <div class='sidebar-title'><a href='/'>Makefile Tutorial</a></div>
+                                <div class='social-buttons'>
+                                    <a href='https://github.com/theicfire/makefiletutorial'><img
+                                            src='/assets/github.png' /></a>
+                                    <a href='https://twitter.com/chaselambda'><img src='/assets/twitter.png' /></a>
+                                    <span class='github-stars'><a class="github-button"
+                                            href="https://github.com/theicfire/makefiletutorial"
+                                            data-icon="octicon-star" data-show-count="true"
+                                            aria-label="Star ntkme/github-buttons on GitHub">Star</a></span>
+                                </div>
+                            </div>
+                            <div class='toc'>
+                                
+                                    
+    
+        <ol>
+            <li><a class="toc-item" href="#subhead42-Defense-Story">
+                    42 Defense Story
+                </a>
+            </li>
+            
+        </ol>
+        
+        <ol>
+            <li><a class="toc-item" href="#how-this-story-works">
+                    How This Story Works
+                </a>
+            </li>
+            
+        </ol>
+        
+        <ol>
+            <li><a class="toc-item" href="#reality-check-norm-vs-the-makefile-contract">
+                    Reality Check: Norm vs. the Makefile Contract
+                </a>
+            </li>
+            
+                
+    
+        <ol>
+            <li><a class="toc-item" href="#the-42-makefile-contract">
+                    The 42 Makefile Contract
+                </a>
+            </li>
+            
+        </ol>
+        
+            
+                    
+        </ol>
+        
+        <ol>
+            <li><a class="toc-item" href="#stage-1--the-second-make-no-relink-gate">
+                    Stage 1 — The Second make (No-Relink Gate)
+                </a>
+            </li>
+            
+                
+    
+        <ol>
+            <li><a class="toc-item" href="#briefing">
+                    Briefing
+                </a>
+            </li>
+            
+        </ol>
+        
+            
+                    
+        </ol>
+        
+        <ol>
+            <li><a class="toc-item" href="#stage-2--the-header-hydra-automatic-dependencies">
+                    Stage 2 — The Header Hydra (Automatic Dependencies)
+                </a>
+            </li>
+            
+                
+    
+        <ol>
+            <li><a class="toc-item" href="#briefing-1">
+                    Briefing
+                </a>
+            </li>
+            
+        </ol>
+        
+            
+                    
+        </ol>
+        
+        <ol>
+            <li><a class="toc-item" href="#stage-3--the-bonus-relink-trap">
+                    Stage 3 — The Bonus Relink Trap
+                </a>
+            </li>
+            
+                
+    
+        <ol>
+            <li><a class="toc-item" href="#briefing-2">
+                    Briefing
+                </a>
+            </li>
+            
+        </ol>
+        
+            
+                    
+        </ol>
+        
+        <ol>
+            <li><a class="toc-item" href="#stage-4--the-archive-vault-ar-rcs">
+                    Stage 4 — The Archive Vault (ar rcs)
+                </a>
+            </li>
+            
+                
+    
+        <ol>
+            <li><a class="toc-item" href="#briefing-3">
+                    Briefing
+                </a>
+            </li>
+            
+        </ol>
+        
+            
+                    
+        </ol>
+        
+        <ol>
+            <li><a class="toc-item" href="#stage-5--the-evaluation-room-final-boss">
+                    Stage 5 — The Evaluation Room (Final Boss)
+                </a>
+            </li>
+            
+                
+    
+        <ol>
+            <li><a class="toc-item" href="#final-template-executable">
+                    Final Template: Executable
+                </a>
+            </li>
+            
+        </ol>
+        
+        <ol>
+            <li><a class="toc-item" href="#final-template-static-library">
+                    Final Template: Static Library
+                </a>
+            </li>
+            
+        </ol>
+        
+        <ol>
+            <li><a class="toc-item" href="#submission-checklist">
+                    Submission Checklist
+                </a>
+            </li>
+            
+        </ol>
+        
+        <ol>
+            <li><a class="toc-item" href="#the-evaluators-command-script">
+                    The Evaluator&#39;s Command Script
+                </a>
+            </li>
+            
+        </ol>
+        
+            
+                    
+        </ol>
+        
+            
+                                        
+                            </div>
+                        </div>
+                        <div id="right">
+                            <div class="content">
+                                <div class="defense-hero">
+  <div class="defense-kicker">42 Cursus · Interactive Story</div>
+  <h1 id="subhead42-Defense-Story">42 Defense Story</h1>
+  <p class="defense-lead">From your first <code>make</code> to the peer-evaluation boss fight. Run the labs, survive the Defense Checks, and walk out with Makefiles that do not relink.</p>
+  <div class="defense-progress-panel">
+    <div class="defense-progress-top">
+      <span class="defense-progress-label">Defense Readiness</span>
+      <strong class="defense-progress-percent" data-defense-readiness>0%</strong>
+    </div>
+    <div class="defense-progress-track" aria-hidden="true">
+      <div class="defense-progress-fill" data-defense-progress-fill style="width: 0%"></div>
+    </div>
+    <p class="defense-progress-detail" data-defense-readiness-detail>Complete labs and Defense Checks to raise your score.</p>
+    <div class="defense-hero-actions">
+      <a class="defense-cta" href="#stage-1">Start Stage 1</a>
+      <button type="button" class="defense-reset" data-defense-reset>Reset progress</button>
+    </div>
+  </div>
+  <div class="defense-badges-wrap">
+    <span class="defense-badges-title">Badges</span>
+    <div class="defense-badges" data-defense-badges></div>
+  </div>
+</div>
+
+<h1 id="how-this-story-works">How This Story Works</h1>
+<p>This is a story-mode upgrade for the Makefile tutorial. You are a 42 cadet heading into peer evaluation. Each stage is one attack an evaluator can use on your Makefile: a second <code>make</code>, a <code>touch</code> on a header, a second <code>make bonus</code>, or a look inside your archive.</p>
+<p>Every stage has three parts:</p>
+<ol>
+<li><strong>Briefing</strong> - what the evaluator does and what must happen.</li>
+<li><strong>Lab</strong> - a small browser simulator. Click buttons, edit files, and run <code>make</code> without leaving the page.</li>
+<li><strong>Defense Check</strong> - quick questions with immediate feedback and explanations.</li>
+</ol>
+<p>Your progress and badges are stored in your browser&#39;s <code>localStorage</code>. Nothing is sent anywhere. The labs are deterministic teaching simulators for the scenarios on this page, not a full GNU Make parser; the code blocks are real Makefiles that were checked against GNU Make.</p>
+<h1 id="reality-check-norm-vs-the-makefile-contract">Reality Check: Norm vs. the Makefile Contract</h1>
+<p>Before the story starts, let us clear up a common piece of internet folklore.</p>
+<blockquote>
+<p><strong>Norminette does not grade Makefiles.</strong> The 42 Norm and Norminette apply to C source and header files. The rules that decide whether your Makefile passes come from your <strong>subject PDF</strong> and the <strong>peer-evaluation sheet</strong> - plus the campus habits that make evaluation predictable.</p>
+</blockquote>
+<p>So when you read that &quot;42 forbids wildcard in Makefiles,&quot; treat that as a safe community convention, not a Norminette rule. In this story we use <strong>explicit source lists</strong> (<code>SRCS := main.c utils.c</code>) instead of <code>$(wildcard ...)</code> or <code>$(shell find ...)</code> because an explicit list is predictable, easy to audit, and never picks up a stray backup or bonus file. Always check your subject PDF first: it can override flags, directory layout, allowed functions, and bonus rules.</p>
+<h2 id="the-42-makefile-contract">The 42 Makefile Contract</h2>
+<table>
+<thead>
+<tr>
+<th>Rule or habit</th>
+<th>What a peer evaluator expects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>all</code></td>
+<td>First target, depends on <code>$(NAME)</code>, usually has no recipe of its own.</td>
+</tr>
+<tr>
+<td><code>$(NAME)</code></td>
+<td>A real file target. Links the executable or creates the archive. Never in <code>.PHONY</code>.</td>
+</tr>
+<tr>
+<td><code>clean</code></td>
+<td>Removes object files and generated <code>.d</code> dependency files. Keeps the final output.</td>
+</tr>
+<tr>
+<td><code>fclean</code></td>
+<td>Runs <code>clean</code> and also removes <code>$(NAME)</code>.</td>
+</tr>
+<tr>
+<td><code>re</code></td>
+<td><code>fclean</code> followed by <code>all</code>.</td>
+</tr>
+<tr>
+<td><code>bonus</code></td>
+<td>Builds bonus sources into <code>$(NAME)</code>; a second <code>make bonus</code> must not relink.</td>
+</tr>
+<tr>
+<td><code>.PHONY</code></td>
+<td>Utility targets only: <code>all</code>, <code>clean</code>, <code>fclean</code>, <code>re</code>, <code>bonus</code>. Never <code>$(NAME)</code>.</td>
+</tr>
+<tr>
+<td><code>SRCS</code></td>
+<td>Explicitly listed source files, not wildcard or shell discovery.</td>
+</tr>
+<tr>
+<td>Flags</td>
+<td><code>CC := cc</code> and <code>CFLAGS := -Wall -Wextra -Werror</code> in this story. Confirm against your PDF.</td>
+</tr>
+<tr>
+<td>Headers</td>
+<td><code>-MMD -MP</code>, <code>DEPS := $(OBJS:.o=.d)</code>, and <code>-include $(DEPS)</code>.</td>
+</tr>
+</tbody></table>
+<p><a id="stage-1"></a></p>
+<h1 id="stage-1--the-second-make-no-relink-gate">Stage 1 — The Second <code>make</code> (No-Relink Gate)</h1>
+<blockquote>
+<p><strong>The evaluator:</strong> &quot;Nice build. Now I will run <code>make</code> again without touching anything. If I see that link command a second time, you score zero.&quot;</p>
+</blockquote>
+<p>This is the most common 42 Makefile failure: <strong>relinking</strong>. Make is built around timestamps. If the executable is already newer than every prerequisite, Make has nothing to do. Your job is to keep the dependency graph honest.</p>
+<h2 id="briefing">Briefing</h2>
+<ul>
+<li><code>all</code> should be the first target and should depend on <code>$(NAME)</code>. Do not give <code>all</code> a recipe that links - let <code>$(NAME)</code> be the file target that Make can compare by timestamp.</li>
+<li><code>$(NAME): $(OBJS)</code> is the real target rule. On a second <code>make</code>, Make sees that <code>$(NAME)</code> is newer than every <code>.o</code> file and runs nothing.</li>
+<li>Do not list <code>$(NAME)</code> in <code>.PHONY</code>. That tells Make the executable is never a real up-to-date file, so every <code>make</code> relinks.</li>
+<li><code>$@</code> is the target, <code>$&lt;</code> is the first prerequisite, and <code>$^</code> is all prerequisites. Use them so path changes and extra objects do not break your recipe.</li>
+</ul>
+<pre><code class="hljs makefile">NAME := app
+CC := cc
+CFLAGS := -Wall -Wextra -Werror
+SRCS := main.c utils.c
+OBJS := $(SRCS:.c=.o)
+
+<span class="hljs-section">all: <span class="hljs-variable">$(NAME)</span></span>
+
+<span class="hljs-variable">$(NAME)</span>: <span class="hljs-variable">$(OBJS)</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CFLAGS)</span> <span class="hljs-variable">$^</span> -o <span class="hljs-variable">$@</span>
+
+<span class="hljs-section">%.o: %.c</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CFLAGS)</span> -c <span class="hljs-variable">$&lt;</span> -o <span class="hljs-variable">$@</span>
+
+<span class="hljs-section">clean:</span>
+	rm -f <span class="hljs-variable">$(OBJS)</span>
+
+<span class="hljs-section">fclean: clean</span>
+	rm -f <span class="hljs-variable">$(NAME)</span>
+
+<span class="hljs-section">re: fclean all</span>
+
+<span class="hljs-meta"><span class="hljs-meta-keyword">.PHONY</span>: all clean fclean re</span></code></pre>
+<p>When everything is already up to date, <code>make</code> prints <code>make: Nothing to be done for &#39;all&#39;.</code> because <code>all</code> has no recipe. If you run <code>make app</code> explicitly, Make prints <code>&#39;app&#39; is up to date.</code> Either way, no compile and no link command should run.</p>
+<blockquote>
+<p><strong>Trap check:</strong> If you put <code>.PHONY: $(NAME)</code> in the file, the link command runs every time. Delete it and try the lab again.</p>
+</blockquote>
+<div class="defense-lab" data-lab="relink"></div>
+
+<div class="defense-quiz" data-quiz="stage-1"></div>
+
+<p><a id="stage-2"></a></p>
+<h1 id="stage-2--the-header-hydra-automatic-dependencies">Stage 2 — The Header Hydra (Automatic Dependencies)</h1>
+<blockquote>
+<p><strong>The evaluator:</strong> &quot;I changed a line in <code>main.h</code>. Did your objects notice? Now I deleted the header - does Make panic?&quot;</p>
+</blockquote>
+<h2 id="briefing-1">Briefing</h2>
+<p>Without header tracking, an object file only depends on its <code>.c</code> file. If <code>main.h</code> changes, <code>main.o</code> is not rebuilt and your executable is stale. Turning on <code>-MMD</code> fixes that: GCC writes a small dependency file next to each object as a side effect of compilation.</p>
+<pre><code class="hljs makefile"><span class="hljs-comment"># main.d, generated when main.c is compiled with -MMD -MP</span>
+<span class="hljs-section">main.o: main.c main.h</span>
+<span class="hljs-section">main.h:</span></code></pre>
+<p>That <code>.d</code> file is itself valid Make syntax. It says <code>main.o</code> depends on <code>main.c</code> and <code>main.h</code>. The last line is a dummy rule added by <code>-MP</code>.</p>
+<ul>
+<li><code>-MMD</code> generates <code>.d</code> files and excludes system headers, so your build reacts to your headers without chasing changes inside <code>/usr/include</code>.</li>
+<li><code>-MP</code> adds an empty dummy rule for each header. If a header is deleted, Make no longer stops with <code>No rule to make target &#39;main.h&#39;, needed by &#39;main.o&#39;.</code> Instead, the dummy rule lets Make proceed to the compile step; if the source still includes the missing header, the compiler reports the real missing-header error. If you removed the include, the object recompiles cleanly and regenerates <code>.d</code>.</li>
+<li><code>DEPS := $(OBJS:.o=.d)</code> derives the dependency filenames.</li>
+<li>Use <code>-include $(DEPS)</code> at the end. The leading <code>-</code> ignores missing <code>.d</code> files on the first build; plain <code>include</code> would fail before the first compile creates them.</li>
+<li><code>clean</code> must remove <code>.d</code> files too.</li>
+</ul>
+<pre><code class="hljs makefile">NAME := app
+CC := cc
+CFLAGS := -Wall -Wextra -Werror
+CPPFLAGS := -MMD -MP
+SRCS := main.c utils.c
+OBJS := $(SRCS:.c=.o)
+DEPS := $(OBJS:.o=.d)
+
+<span class="hljs-section">all: <span class="hljs-variable">$(NAME)</span></span>
+
+<span class="hljs-variable">$(NAME)</span>: <span class="hljs-variable">$(OBJS)</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CFLAGS)</span> <span class="hljs-variable">$^</span> -o <span class="hljs-variable">$@</span>
+
+<span class="hljs-section">%.o: %.c</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CPPFLAGS)</span> <span class="hljs-variable">$(CFLAGS)</span> -c <span class="hljs-variable">$&lt;</span> -o <span class="hljs-variable">$@</span>
+
+<span class="hljs-section">clean:</span>
+	rm -f <span class="hljs-variable">$(OBJS)</span> <span class="hljs-variable">$(DEPS)</span>
+
+<span class="hljs-section">fclean: clean</span>
+	rm -f <span class="hljs-variable">$(NAME)</span>
+
+<span class="hljs-section">re: fclean all</span>
+
+<span class="hljs-meta"><span class="hljs-meta-keyword">.PHONY</span>: all clean fclean re</span>
+
+<span class="hljs-keyword">-include</span> <span class="hljs-variable">$(DEPS)</span></code></pre>
+<p>If your headers live in a subdirectory (for example <code>include/main.h</code>), add <code>-Iinclude</code> to <code>CPPFLAGS</code>. <code>-MMD</code> will then record the dependency path as the compiler sees it.</p>
+<blockquote>
+<p><strong>Touch test:</strong> With dependency tracking on, editing <code>main.h</code> should recompile only the objects that include it, then relink. With tracking off, <code>make</code> sits still while your binary rots.</p>
+</blockquote>
+<div class="defense-lab" data-lab="header"></div>
+
+<div class="defense-quiz" data-quiz="stage-2"></div>
+
+<p><a id="stage-3"></a></p>
+<h1 id="stage-3--the-bonus-relink-trap">Stage 3 — The Bonus Relink Trap</h1>
+<blockquote>
+<p><strong>The evaluator:</strong> &quot;Your bonus part looks good. Let me run <code>make bonus</code>. And again. Why did it link twice?&quot;</p>
+</blockquote>
+<h2 id="briefing-2">Briefing</h2>
+<p>Here is the naive bonus rule that shows up in too many Makefiles:</p>
+<pre><code class="hljs makefile">BONUS_OBJS := $(BONUS_SRCS:.c=.o)
+
+<span class="hljs-section">bonus: <span class="hljs-variable">$(OBJS)</span> <span class="hljs-variable">$(BONUS_OBJS)</span></span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CFLAGS)</span> <span class="hljs-variable">$^</span> -o <span class="hljs-variable">$(NAME)</span></code></pre>
+<p>The target is <code>bonus</code>, but the recipe creates <code>$(NAME)</code> - never a file named <code>bonus</code>. Make looks for a file named <code>bonus</code>, does not find one, and considers the target out of date <strong>every time</strong>. So every <code>make bonus</code> runs the link command. Adding <code>.PHONY: bonus</code> makes that behavior explicit; it does not fix it. Never &quot;fix&quot; it by adding <code>$(NAME)</code> to <code>.PHONY</code>, which creates the Stage 1 relink bug.</p>
+<p>The guarded pattern keeps <code>bonus</code> as a thin, phony entry point that delegates to the real <code>$(NAME)</code> target with <code>BONUS=1</code>:</p>
+<pre><code class="hljs makefile">NAME := app
+CC := cc
+CFLAGS := -Wall -Wextra -Werror
+CPPFLAGS := -MMD -MP
+
+MANDATORY_SRCS := main.c utils.c
+BONUS_SRCS := bonus.c
+
+<span class="hljs-keyword">ifeq</span> (<span class="hljs-variable">$(BONUS)</span>,1)
+SRCS := <span class="hljs-variable">$(MANDATORY_SRCS)</span> <span class="hljs-variable">$(BONUS_SRCS)</span>
+<span class="hljs-keyword">else</span>
+SRCS := <span class="hljs-variable">$(MANDATORY_SRCS)</span>
+<span class="hljs-keyword">endif</span>
+
+OBJS := $(SRCS:.c=.o)
+ALL_OBJS := $(MANDATORY_SRCS:.c=.o) $(BONUS_SRCS:.c=.o)
+DEPS := $(ALL_OBJS:.o=.d)
+
+<span class="hljs-section">all: <span class="hljs-variable">$(NAME)</span></span>
+
+<span class="hljs-section">bonus:</span>
+	<span class="hljs-variable">$(MAKE)</span> BONUS=1 <span class="hljs-variable">$(NAME)</span>
+
+<span class="hljs-variable">$(NAME)</span>: <span class="hljs-variable">$(OBJS)</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CFLAGS)</span> <span class="hljs-variable">$^</span> -o <span class="hljs-variable">$@</span>
+
+<span class="hljs-section">%.o: %.c</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CPPFLAGS)</span> <span class="hljs-variable">$(CFLAGS)</span> -c <span class="hljs-variable">$&lt;</span> -o <span class="hljs-variable">$@</span>
+
+<span class="hljs-section">clean:</span>
+	rm -f <span class="hljs-variable">$(ALL_OBJS)</span> <span class="hljs-variable">$(DEPS)</span>
+
+<span class="hljs-section">fclean: clean</span>
+	rm -f <span class="hljs-variable">$(NAME)</span>
+
+<span class="hljs-section">re: fclean all</span>
+
+<span class="hljs-meta"><span class="hljs-meta-keyword">.PHONY</span>: all bonus clean fclean re</span>
+
+<span class="hljs-keyword">-include</span> <span class="hljs-variable">$(DEPS)</span></code></pre>
+<p>Why this survives the second <code>make bonus</code>:</p>
+<ul>
+<li><code>bonus</code> itself is expected to run every time because it does not create a file named <code>bonus</code>. That is fine; its recipe only starts a sub-make.</li>
+<li>The sub-make runs with <code>BONUS=1</code>, so <code>OBJS</code> includes both mandatory and bonus objects. It checks the real <code>$(NAME)</code> file rule, which compares timestamps. After the first bonus build, <code>$(NAME)</code> is newer than all objects, so the second sub-make prints <code>&#39;app&#39; is up to date.</code> and runs no link recipe.</li>
+<li><code>ALL_OBJS</code> and <code>DEPS</code> list both mandatory and bonus artifacts unconditionally. That way <code>make clean</code> and <code>make fclean</code> remove bonus objects and <code>.d</code> files even when <code>BONUS</code> is not set.</li>
+<li>Use <code>$(MAKE)</code>, not the literal word <code>make</code>, so flags such as <code>-n</code> and <code>-j</code> and the jobserver propagate to the sub-make.</li>
+</ul>
+<blockquote>
+<p><strong>Bonus code caveat:</strong> This split assumes your mandatory sources still compile and link without bonus sources, which is typical for optional extra functions. If mandatory code calls a bonus function, adjust the source split or conditional compilation according to your subject PDF.</p>
+</blockquote>
+<div class="defense-lab" data-lab="bonus"></div>
+
+<div class="defense-quiz" data-quiz="stage-3"></div>
+
+<p><a id="stage-4"></a></p>
+<h1 id="stage-4--the-archive-vault-ar-rcs">Stage 4 — The Archive Vault (<code>ar rcs</code>)</h1>
+<blockquote>
+<p><strong>The evaluator:</strong> &quot;Show me <code>libft.a</code>. Then <code>make bonus</code>. Then <code>ar -t</code>.&quot;</p>
+</blockquote>
+<h2 id="briefing-3">Briefing</h2>
+<p>A static library is an archive of object files. The classic 42 command is:</p>
+<pre><code class="hljs makefile"><span class="hljs-variable">$(NAME)</span>: <span class="hljs-variable">$(OBJS)</span>
+	ar rcs <span class="hljs-variable">$@</span> <span class="hljs-variable">$^</span></code></pre>
+<p>The flags in <code>ar rcs</code> are:</p>
+<ul>
+<li><code>r</code> - insert or replace members in the archive.</li>
+<li><code>c</code> - create the archive if it does not exist.</li>
+<li><code>s</code> - write the archive symbol index. Because <code>s</code> already writes the index, a separate <code>ranlib</code> is usually unnecessary. Some guides still show <code>ranlib</code>; it is harmless but redundant when you use <code>ar rcs</code>.</li>
+</ul>
+<p>Two archive-specific pitfalls:</p>
+<ul>
+<li><code>ar rcs</code> only adds or replaces the objects you list. If you remove a source file from <code>SRCS</code> but keep the old archive, the old member can stay inside until you rebuild from a clean state (<code>fclean</code> or <code>re</code>).</li>
+<li>The archive target is a real file, so the no-relink logic works exactly like the executable: <code>all: $(NAME)</code>, <code>$(NAME): $(OBJS)</code>, and no <code>.PHONY: $(NAME)</code>.</li>
+</ul>
+<pre><code class="hljs makefile">NAME := libft.a
+CC := cc
+CFLAGS := -Wall -Wextra -Werror
+CPPFLAGS := -I. -MMD -MP
+
+MANDATORY_SRCS := ft_isalpha.c ft_strlen.c
+BONUS_SRCS := ft_bonus.c
+
+<span class="hljs-keyword">ifeq</span> (<span class="hljs-variable">$(BONUS)</span>,1)
+SRCS := <span class="hljs-variable">$(MANDATORY_SRCS)</span> <span class="hljs-variable">$(BONUS_SRCS)</span>
+<span class="hljs-keyword">else</span>
+SRCS := <span class="hljs-variable">$(MANDATORY_SRCS)</span>
+<span class="hljs-keyword">endif</span>
+
+OBJS := $(SRCS:.c=.o)
+ALL_OBJS := $(MANDATORY_SRCS:.c=.o) $(BONUS_SRCS:.c=.o)
+DEPS := $(ALL_OBJS:.o=.d)
+
+<span class="hljs-section">all: <span class="hljs-variable">$(NAME)</span></span>
+
+<span class="hljs-section">bonus:</span>
+	<span class="hljs-variable">$(MAKE)</span> BONUS=1 <span class="hljs-variable">$(NAME)</span>
+
+<span class="hljs-variable">$(NAME)</span>: <span class="hljs-variable">$(OBJS)</span>
+	ar rcs <span class="hljs-variable">$@</span> <span class="hljs-variable">$^</span>
+
+<span class="hljs-section">%.o: %.c</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CPPFLAGS)</span> <span class="hljs-variable">$(CFLAGS)</span> -c <span class="hljs-variable">$&lt;</span> -o <span class="hljs-variable">$@</span>
+
+<span class="hljs-section">clean:</span>
+	rm -f <span class="hljs-variable">$(ALL_OBJS)</span> <span class="hljs-variable">$(DEPS)</span>
+
+<span class="hljs-section">fclean: clean</span>
+	rm -f <span class="hljs-variable">$(NAME)</span>
+
+<span class="hljs-section">re: fclean all</span>
+
+<span class="hljs-meta"><span class="hljs-meta-keyword">.PHONY</span>: all bonus clean fclean re</span>
+
+<span class="hljs-keyword">-include</span> <span class="hljs-variable">$(DEPS)</span></code></pre>
+<div class="defense-lab" data-lab="archive"></div>
+
+<div class="defense-quiz" data-quiz="stage-4"></div>
+
+<p><a id="stage-5"></a></p>
+<h1 id="stage-5--the-evaluation-room-final-boss">Stage 5 — The Evaluation Room (Final Boss)</h1>
+<blockquote>
+<p><strong>The evaluator:</strong> &quot;No more warm-ups. Rapid fire. I will point at a line and you explain what happens.&quot;</p>
+</blockquote>
+<p>Answer the Final Boss questions, then keep the two templates below as your copy-paste starting point. Use the Copy button on any code block.</p>
+<div class="defense-quiz" data-quiz="final-boss"></div>
+
+<h2 id="final-template-executable">Final Template: Executable</h2>
+<pre><code class="hljs makefile">NAME := app
+CC := cc
+CFLAGS := -Wall -Wextra -Werror
+CPPFLAGS := -MMD -MP
+
+MANDATORY_SRCS := main.c utils.c
+BONUS_SRCS := bonus.c
+
+<span class="hljs-keyword">ifeq</span> (<span class="hljs-variable">$(BONUS)</span>,1)
+SRCS := <span class="hljs-variable">$(MANDATORY_SRCS)</span> <span class="hljs-variable">$(BONUS_SRCS)</span>
+<span class="hljs-keyword">else</span>
+SRCS := <span class="hljs-variable">$(MANDATORY_SRCS)</span>
+<span class="hljs-keyword">endif</span>
+
+OBJS := $(SRCS:.c=.o)
+ALL_OBJS := $(MANDATORY_SRCS:.c=.o) $(BONUS_SRCS:.c=.o)
+DEPS := $(ALL_OBJS:.o=.d)
+
+<span class="hljs-section">all: <span class="hljs-variable">$(NAME)</span></span>
+
+<span class="hljs-section">bonus:</span>
+	<span class="hljs-variable">$(MAKE)</span> BONUS=1 <span class="hljs-variable">$(NAME)</span>
+
+<span class="hljs-variable">$(NAME)</span>: <span class="hljs-variable">$(OBJS)</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CFLAGS)</span> <span class="hljs-variable">$^</span> -o <span class="hljs-variable">$@</span>
+
+<span class="hljs-section">%.o: %.c</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CPPFLAGS)</span> <span class="hljs-variable">$(CFLAGS)</span> -c <span class="hljs-variable">$&lt;</span> -o <span class="hljs-variable">$@</span>
+
+<span class="hljs-section">clean:</span>
+	rm -f <span class="hljs-variable">$(ALL_OBJS)</span> <span class="hljs-variable">$(DEPS)</span>
+
+<span class="hljs-section">fclean: clean</span>
+	rm -f <span class="hljs-variable">$(NAME)</span>
+
+<span class="hljs-section">re: fclean all</span>
+
+<span class="hljs-meta"><span class="hljs-meta-keyword">.PHONY</span>: all bonus clean fclean re</span>
+
+<span class="hljs-keyword">-include</span> <span class="hljs-variable">$(DEPS)</span></code></pre>
+<h2 id="final-template-static-library">Final Template: Static Library</h2>
+<pre><code class="hljs makefile">NAME := libft.a
+CC := cc
+CFLAGS := -Wall -Wextra -Werror
+CPPFLAGS := -I. -MMD -MP
+
+MANDATORY_SRCS := ft_isalpha.c ft_strlen.c
+BONUS_SRCS := ft_bonus.c
+
+<span class="hljs-keyword">ifeq</span> (<span class="hljs-variable">$(BONUS)</span>,1)
+SRCS := <span class="hljs-variable">$(MANDATORY_SRCS)</span> <span class="hljs-variable">$(BONUS_SRCS)</span>
+<span class="hljs-keyword">else</span>
+SRCS := <span class="hljs-variable">$(MANDATORY_SRCS)</span>
+<span class="hljs-keyword">endif</span>
+
+OBJS := $(SRCS:.c=.o)
+ALL_OBJS := $(MANDATORY_SRCS:.c=.o) $(BONUS_SRCS:.c=.o)
+DEPS := $(ALL_OBJS:.o=.d)
+
+<span class="hljs-section">all: <span class="hljs-variable">$(NAME)</span></span>
+
+<span class="hljs-section">bonus:</span>
+	<span class="hljs-variable">$(MAKE)</span> BONUS=1 <span class="hljs-variable">$(NAME)</span>
+
+<span class="hljs-variable">$(NAME)</span>: <span class="hljs-variable">$(OBJS)</span>
+	ar rcs <span class="hljs-variable">$@</span> <span class="hljs-variable">$^</span>
+
+<span class="hljs-section">%.o: %.c</span>
+	<span class="hljs-variable">$(CC)</span> <span class="hljs-variable">$(CPPFLAGS)</span> <span class="hljs-variable">$(CFLAGS)</span> -c <span class="hljs-variable">$&lt;</span> -o <span class="hljs-variable">$@</span>
+
+<span class="hljs-section">clean:</span>
+	rm -f <span class="hljs-variable">$(ALL_OBJS)</span> <span class="hljs-variable">$(DEPS)</span>
+
+<span class="hljs-section">fclean: clean</span>
+	rm -f <span class="hljs-variable">$(NAME)</span>
+
+<span class="hljs-section">re: fclean all</span>
+
+<span class="hljs-meta"><span class="hljs-meta-keyword">.PHONY</span>: all bonus clean fclean re</span>
+
+<span class="hljs-keyword">-include</span> <span class="hljs-variable">$(DEPS)</span></code></pre>
+<h2 id="submission-checklist">Submission Checklist</h2>
+<ul>
+<li>Makefile is at the project root, and <code>all</code> is the first target.</li>
+<li><code>SRCS</code> is an explicit list; no wildcard or <code>$(shell find ...)</code>.</li>
+<li><code>CC := cc</code>, <code>CFLAGS := -Wall -Wextra -Werror</code> (subject PDF wins if it says otherwise).</li>
+<li><code>$(NAME)</code> is a real file target and is not in <code>.PHONY</code>.</li>
+<li><code>.PHONY</code> lists only utility targets (<code>all</code>, <code>clean</code>, <code>fclean</code>, <code>re</code>, and <code>bonus</code> if present).</li>
+<li>Compile rules use <code>-MMD -MP</code>; <code>DEPS</code> is included with <code>-include $(DEPS)</code>.</li>
+<li><code>clean</code> removes all object files and all <code>.d</code> files, including bonus ones.</li>
+<li><code>fclean</code> runs <code>clean</code> and removes the executable or archive.</li>
+<li><code>re</code> is <code>fclean all</code>.</li>
+<li><code>make</code> twice does not relink.</li>
+<li><code>touch main.h &amp;&amp; make</code> rebuilds the affected object and relinks.</li>
+<li><code>make bonus</code> twice does not relink on the second run.</li>
+<li><code>make fclean</code> leaves no <code>.o</code>, <code>.d</code>, executable, or archive behind.</li>
+</ul>
+<h2 id="the-evaluators-command-script">The Evaluator&#39;s Command Script</h2>
+<p>Run these yourself before you submit:</p>
+<pre><code class="hljs shell">make &amp;&amp; make
+touch main.h &amp;&amp; make
+make bonus &amp;&amp; make bonus
+make clean
+make fclean</code></pre>
+<p>Expected: the first <code>make</code> builds; the second prints <code>Nothing to be done for &#39;all&#39;.</code>; touching the header rebuilds only dependent objects and relinks; the second <code>make bonus</code> does no link; <code>clean</code> leaves the final output; <code>fclean</code> removes it.</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <script src="./defense-engine.js" defer></script>
+                    <script src="./defense-state.js" defer></script>
+                    <script src="./defense-data.js" defer></script>
+                    <script src="./42-defense.js" defer></script>
+
+
+                </body>
+
+</html>

@@ -11,7 +11,7 @@ autotoc: true
 
 If you mostly understand Make, consider checking out the [Makefile Cookbook](#makefile-cookbook), which has a template for medium sized projects with ample comments about what each part of the Makefile is doing.
 
-Preparing for 42 School? Continue into the interactive [42 Defense Story](/42-defense.html): four Make labs, defense checks, and evaluation-ready templates.
+Preparing for 42 School? Continue into the interactive [42 Defense Story](/42-defense.html) (or read it in [한국어](/42-defense.ko.html)): four Make labs, defense checks, and evaluation-ready templates.
 
 Good luck, and I hope you are able to slay the confusing world of Makefiles!
 

@@ -53,6 +53,52 @@ p {
 
 pre {
   margin: 8px 0 0 0;
+  position: relative;
+}
+
+.copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  border: 1px solid #4d7c74;
+  border-radius: 6px;
+  background-color: #073642;
+  color: #fdf6e3;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+pre:hover .copy-button,
+.copy-button:focus,
+.copy-button:active {
+  opacity: 1;
+}
+
+.copy-button:hover {
+  background-color: #0b4a5a;
+}
+
+.copy-button:focus-visible {
+  outline: 2px solid #2aa198;
+  outline-offset: 2px;
+}
+
+@media (hover: none) {
+  .copy-button {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-button {
+    transition: none;
+  }
 }
 
 h1 {
@@ -154,8 +200,9 @@ body {
 
 #header .intro-buttons {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   flex-flow: row wrap;
+  gap: 16px;
   text-align: center;
 }
 
@@ -163,11 +210,8 @@ body {
   #header .intro-buttons {
     flex-direction: column;
     margin-bottom: 8px;
+    gap: 0;
   }
-}
-
-#header .intro-buttons a:first-child {
-  margin-right: 16px;
 }
 
 #header .intro-buttons a {

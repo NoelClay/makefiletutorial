@@ -7,6 +7,8 @@ date: 2026-12-18
 autotoc: true
 lang: en
 pageKind: defense
+alternateUrl: /42-defense.ko.html
+alternateLabel: 한국어
 ---
 
 <div class="defense-hero">

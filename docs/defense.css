@@ -1,0 +1,703 @@
+.defense-hero {
+  margin: 8px 0 32px 0;
+  padding: 32px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #002b36 0%, #073642 70%, #0b4a5a 100%);
+  color: #fdf6e3;
+}
+
+.defense-hero .defense-kicker {
+  color: #2aa198;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.defense-hero h1 {
+  margin: 10px 0 8px 0;
+  color: #fdf6e3;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.defense-hero .defense-lead {
+  margin: 0;
+  max-width: 760px;
+  color: #c8d3d6;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.defense-hero .defense-progress-panel {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid rgba(253, 246, 227, 0.16);
+  border-radius: 12px;
+  background: rgba(0, 43, 54, 0.35);
+}
+
+.defense-hero .defense-progress-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.defense-hero .defense-progress-label {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #93a1a1;
+}
+
+.defense-hero .defense-progress-percent {
+  font-size: 30px;
+  line-height: 1;
+  color: #2aa198;
+}
+
+.defense-hero .defense-progress-track {
+  height: 12px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(253, 246, 227, 0.14);
+}
+
+.defense-hero .defense-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2aa198, #859900);
+  transition: width 0.3s ease;
+}
+
+.defense-hero .defense-progress-detail {
+  margin: 10px 0 0 0;
+  color: #93a1a1;
+  font-size: 14px;
+}
+
+.defense-hero .defense-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.defense-hero .defense-cta,
+.defense-hero .defense-reset {
+  display: inline-block;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+.defense-hero .defense-cta {
+  background: #2aa198;
+  color: #fdf6e3;
+}
+
+.defense-hero .defense-cta:hover {
+  background: #239089;
+  text-decoration: none;
+}
+
+.defense-hero .defense-reset {
+  border: 1px solid rgba(253, 246, 227, 0.35);
+  background: transparent;
+  color: #fdf6e3;
+  font-family: inherit;
+}
+
+.defense-hero .defense-reset:hover {
+  background: rgba(253, 246, 227, 0.1);
+}
+
+.defense-hero .defense-badges-wrap {
+  margin-top: 22px;
+}
+
+.defense-hero .defense-badges-title {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #93a1a1;
+}
+
+.defense-hero .defense-badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.defense-hero .defense-badge {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px;
+  border: 1px solid rgba(253, 246, 227, 0.14);
+  border-radius: 8px;
+  background: rgba(0, 43, 54, 0.35);
+}
+
+.defense-hero .defense-badge.is-locked {
+  opacity: 0.55;
+}
+
+.defense-hero .defense-badge.is-earned {
+  border-color: rgba(133, 153, 0, 0.7);
+  background: rgba(133, 153, 0, 0.12);
+}
+
+.defense-hero .defense-badge .defense-badge-icon {
+  color: #b58900;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.defense-hero .defense-badge .defense-badge-name {
+  display: block;
+  color: #fdf6e3;
+  font-size: 14px;
+}
+
+.defense-hero .defense-badge .defense-badge-description {
+  margin: 2px 0 0 0;
+  color: #93a1a1;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.defense-hero .defense-badge .defense-badge-state {
+  display: inline-block;
+  margin-top: 4px;
+  color: #93a1a1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#right .defense-hero a.defense-cta,
+#right .defense-hero a.defense-cta:hover {
+  color: #fdf6e3;
+  text-decoration: none;
+}
+
+#header .intro-buttons a.lang-toggle {
+  background-color: #586e75;
+  color: #ffffff;
+}
+
+#header .intro-buttons a.lang-toggle:hover {
+  background-color: #4b5f66;
+}
+
+.content blockquote {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 4px solid #b58900;
+  border-radius: 0 8px 8px 0;
+  background: #f8f4e6;
+  color: #002b36;
+}
+
+.content blockquote p {
+  margin: 0;
+}
+
+.content blockquote p + p {
+  margin-top: 8px;
+}
+
+.defense-lab,
+.defense-quiz {
+  margin: 20px 0 28px 0;
+}
+
+.defense-lab-widget,
+.defense-quiz-widget {
+  padding: 18px;
+  border: 1px solid #dfe6e6;
+  border-radius: 12px;
+  background: #fdfcf9;
+  box-shadow: 0 2px 8px rgba(0, 43, 54, 0.05);
+}
+
+.defense-lab-widget .lab-header {
+  margin-bottom: 12px;
+}
+
+.defense-lab-widget .lab-title,
+.defense-lab-widget .quiz-title {
+  margin: 0;
+  color: #002b36;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.defense-lab-widget .lab-description {
+  margin: 4px 0 0 0;
+  color: #586e75;
+  font-size: 14px;
+}
+
+.defense-lab-widget .lab-status {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-left: 4px solid #586e75;
+  border-radius: 0 6px 6px 0;
+  background: #f1f4f4;
+  color: #002b36;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.defense-lab-widget .lab-status.is-success {
+  border-left-color: #859900;
+  background: #f0f4df;
+}
+
+.defense-lab-widget .lab-status.is-warning {
+  border-left-color: #b58900;
+  background: #f8f2df;
+}
+
+.defense-lab-widget .lab-status.is-danger {
+  border-left-color: #dc322f;
+  background: #f9e8e7;
+}
+
+.defense-lab-widget .lab-status.is-muted {
+  border-left-color: #93a1a1;
+}
+
+.defense-lab-widget .lab-subtitle {
+  margin: 16px 0 6px 0;
+  color: #586e75;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.defense-lab-widget .lab-file-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+}
+
+.defense-lab-widget .lab-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #dfe6e6;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.defense-lab-widget .lab-file.is-missing {
+  border-style: dashed;
+  background: #fafafa;
+}
+
+.defense-lab-widget .lab-file .lab-file-name {
+  flex: 1 1 auto;
+  color: #002b36;
+  background: transparent;
+  padding: 0;
+  font-weight: 600;
+}
+
+.defense-lab-widget .lab-file .lab-file-state {
+  color: #586e75;
+  font-size: 12px;
+}
+
+.defense-lab-widget .lab-file.is-missing .lab-file-state {
+  color: #93a1a1;
+}
+
+.defense-lab-widget .lab-file-action {
+  border: 1px solid #b8c8c8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #002b36;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 8px;
+}
+
+.defense-lab-widget .lab-file-action:hover {
+  border-color: #2aa198;
+  background: #eff9f8;
+}
+
+.defense-lab-widget .lab-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.defense-lab-widget .lab-select-label,
+.defense-lab-widget .lab-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #002b36;
+  font-size: 13px;
+}
+
+.defense-lab-widget .lab-select {
+  border: 1px solid #b8c8c8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #002b36;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+}
+
+.defense-lab-widget .lab-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.defense-lab-widget .lab-metric {
+  padding: 8px 10px;
+  border: 1px solid #dfe6e6;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.defense-lab-widget .lab-metric.is-danger {
+  border-color: rgba(220, 50, 47, 0.55);
+  background: #f9e8e7;
+}
+
+.defense-lab-widget .lab-metric-label {
+  display: block;
+  color: #586e75;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.defense-lab-widget .lab-metric-value {
+  display: block;
+  margin-top: 2px;
+  color: #002b36;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.defense-lab-widget .lab-archive-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.defense-lab-widget .lab-archive-members li {
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid #dfe6e6;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #002b36;
+  font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
+  font-size: 12px;
+}
+
+.defense-lab-widget .lab-empty {
+  margin: 0;
+  color: #93a1a1;
+  font-size: 13px;
+}
+
+.defense-lab-widget .lab-dfile-content {
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  border-radius: 8px;
+  background: #f1f4f4;
+  color: #002b36;
+  font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.defense-lab-widget .lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.defense-lab-widget .lab-button {
+  border: 1px solid #1f7a73;
+  border-radius: 7px;
+  background: #2aa198;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 10px 12px;
+}
+
+.defense-lab-widget .lab-button:hover {
+  background: #1f7a73;
+}
+
+.defense-lab-widget .lab-button-secondary {
+  border-color: #b8c8c8;
+  background: #ffffff;
+  color: #002b36;
+}
+
+.defense-lab-widget .lab-button-secondary:hover {
+  background: #f1f4f4;
+}
+
+.defense-lab-widget .lab-log-section {
+  margin-top: 4px;
+}
+
+.defense-lab-widget .lab-log {
+  max-height: 230px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: #073642;
+  color: #eee8d5;
+  font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.defense-lab-widget .lab-log-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.defense-lab-widget .lab-log-line.kind-cmd {
+  color: #93a1a1;
+}
+
+.defense-lab-widget .lab-log-line.kind-info {
+  color: #eee8d5;
+}
+
+.defense-lab-widget .lab-log-line.kind-error {
+  color: #ff8a80;
+}
+
+.defense-lab-widget .lab-log-line.kind-success {
+  color: #b8e986;
+}
+
+.defense-lab-widget .lab-log-empty {
+  color: #93a1a1;
+}
+
+.defense-quiz-widget .quiz-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.defense-quiz-widget .quiz-count {
+  color: #586e75;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.defense-quiz-widget .quiz-item {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #dfe6e6;
+}
+
+.defense-quiz-widget .quiz-prompt-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.defense-quiz-widget .quiz-prompt {
+  margin: 0 0 10px 0;
+  color: #002b36;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.defense-quiz-widget .quiz-solved-tag {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f0f4df;
+  color: #5c6b00;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.defense-quiz-widget .quiz-options {
+  display: grid;
+  gap: 6px;
+}
+
+.defense-quiz-widget .quiz-option {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #c9d6d6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #002b36;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.defense-quiz-widget .quiz-option:hover:not(:disabled) {
+  border-color: #2aa198;
+  background: #f2fbfa;
+}
+
+.defense-quiz-widget .quiz-option.is-correct {
+  border-color: #859900;
+  background: #f0f4df;
+  color: #3f4a00;
+  font-weight: 600;
+}
+
+.defense-quiz-widget .quiz-option.is-incorrect {
+  border-color: #dc322f;
+  background: #f9e8e7;
+  color: #8a1f1c;
+}
+
+.defense-quiz-widget .quiz-option:disabled {
+  cursor: default;
+}
+
+.defense-quiz-widget .quiz-option:disabled:not(.is-correct) {
+  opacity: 0.65;
+}
+
+.defense-quiz-widget .quiz-feedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.defense-quiz-widget .quiz-feedback.is-correct {
+  border-left: 4px solid #859900;
+  background: #f0f4df;
+}
+
+.defense-quiz-widget .quiz-feedback.is-incorrect {
+  border-left: 4px solid #dc322f;
+  background: #f9e8e7;
+}
+
+.defense-quiz-widget .quiz-feedback .quiz-feedback-title {
+  margin: 0;
+  color: #002b36;
+  font-weight: 700;
+}
+
+.defense-quiz-widget .quiz-feedback .quiz-explain {
+  margin: 4px 0 0 0;
+  color: #586e75;
+}
+
+.defense-quiz-widget .quiz-result {
+  margin: 16px 0 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #dfe6e6;
+  font-size: 13px;
+}
+
+.defense-quiz-widget .quiz-result.is-complete {
+  color: #5c6b00;
+  font-weight: 700;
+}
+
+.defense-quiz-widget .quiz-result.is-incomplete {
+  color: #586e75;
+}
+
+.defense-lab-widget :focus-visible,
+.defense-quiz-widget :focus-visible,
+.defense-hero :focus-visible {
+  outline: 2px solid #2aa198;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .defense-hero {
+    padding: 22px;
+  }
+  .defense-hero h1 {
+    font-size: 34px;
+  }
+  .defense-hero .defense-progress-percent {
+    font-size: 26px;
+  }
+  .defense-lab-widget,
+  .defense-quiz-widget {
+    padding: 14px;
+  }
+  .defense-lab-widget .lab-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .defense-quiz-widget .quiz-header {
+    display: block;
+  }
+  .defense-quiz-widget .quiz-count {
+    display: inline-block;
+    margin-top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .defense-hero .defense-progress-fill {
+    transition: none;
+  }
+}

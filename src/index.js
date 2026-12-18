@@ -102,10 +102,16 @@ function update_nav_language() {
   const link = document.getElementById("nav-42-link");
   if (!link) return;
   let preference = null;
-  try {
-    preference = window.localStorage.getItem("defense-lang");
-  } catch (err) {
-    preference = null;
+  const isDefensePage =
+    document.body && document.body.getAttribute("data-page") === "defense";
+  if (isDefensePage) {
+    preference = document.documentElement.lang === "ko" ? "ko" : "en";
+  } else {
+    try {
+      preference = window.localStorage.getItem("defense-lang");
+    } catch (err) {
+      preference = null;
+    }
   }
   link.setAttribute(
     "href",
